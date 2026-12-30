@@ -13,7 +13,7 @@ public class ObtainFirstPokemonsOperation implements Operation {
     }
 
     @Override
-    public void execute(String input) {
+    public String execute(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("Debe proporcionarse un número.");
         }
@@ -26,7 +26,7 @@ public class ObtainFirstPokemonsOperation implements Operation {
         if (n < 1 || n > 1025) {
             throw new IllegalArgumentException("El número debe de estar entre 1 y 1025.");
         }
-        serializer.serialize(pokemonCatalog.first(n));
+        return serializer.serialize(pokemonCatalog.first(n));
     }
 
 }

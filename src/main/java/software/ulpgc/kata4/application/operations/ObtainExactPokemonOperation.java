@@ -13,7 +13,7 @@ public class ObtainExactPokemonOperation implements Operation {
     }
 
     @Override
-    public void execute(String input) {
+    public String execute(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("Debe proporcionarse un ID.");
         }
@@ -26,6 +26,6 @@ public class ObtainExactPokemonOperation implements Operation {
         if (id < 1 || id > 1025) {
             throw new IllegalArgumentException("El ID debe de estar entre 1 y 1025.");
         }
-        serializer.serialize(pokemonCatalog.at(id));
+        return serializer.serialize(pokemonCatalog.at(id));
     }
 }
